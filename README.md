@@ -1,10 +1,14 @@
 # ATS Head Unit
 
-Turns an old Android phone (a Pixel 4 XL) into an **Android Auto head unit** for an American Truck Simulator rig, with a **Carsifi** adapter so the phone connects wirelessly, the same way it would in a car.
+Turns an old Android phone (a Pixel 4 XL) into an **Android Auto head unit** for an American Truck Simulator rig. The phone connects either **wirelessly through a Carsifi adapter**, the same way it would in a car, or **wired with a USB cable**.
 
 This repo is a copy of [Headunit Revived](https://github.com/andreknieriem/headunit-revived) by André Rinas, which is based on Michael Reid's original Headunit. The app code is **unchanged from upstream** for now; the original README, with every setting and option, is in [UPSTREAM-README.md](UPSTREAM-README.md).
 
 ## How it fits together
+
+There are two ways to connect. Both use the same app; pick one in **Settings → Connection mode**.
+
+**Wireless (Carsifi):**
 
 ```
 Pixel 9 (phone, Android Auto)
@@ -18,6 +22,27 @@ Powered USB-C OTG hub  ◄── charger
    ▼
 Pixel 4 XL running this app = the "car screen"
 ```
+
+**Wired (USB cable):**
+
+```
+Pixel 9 (phone, Android Auto)
+   │  USB-A to USB-C cable
+   ▼
+Powered USB-C OTG hub  ◄── charger
+   │  USB-C
+   ▼
+Pixel 4 XL running this app = the "car screen"
+```
+
+| | Wireless (Carsifi) | Wired (cable) |
+|---|---|---|
+| Phone stays on home Wi-Fi | Maybe not; it may join the Carsifi | Yes |
+| Phone charges | No | Yes, slowly, from the hub |
+| Picture and touch delay | A little more | Least |
+| Plug in each time | No | Yes |
+
+Wired is the simplest way to get started, and the companion apps reach your PC and Home Assistant without any fallback address.
 
 Inside Android Auto, two companion apps run on the phone:
 
@@ -43,26 +68,42 @@ The companion apps inside Android Auto (mockups until the rig is running):
 ## What you need
 
 - **Head unit device:** any Android phone or tablet with USB host (OTG) support. Built for a Pixel 4 XL.
-- **Wireless adapter:** a Carsifi, or another USB wireless Android Auto dongle. Upstream calls a dongle the most reliable wireless option.
-- **Powered USB-C OTG hub:** the head unit has to power the adapter through its only USB-C port, so it needs a hub with charging pass-through to stay charged.
+- **Powered USB-C OTG hub** with a USB-A port and charging pass-through. The head unit has only one USB-C port, and the hub lets it act as the USB host while still charging.
+- **For wireless:** a Carsifi, or another USB wireless Android Auto dongle. Upstream calls a dongle the most reliable wireless option.
+- **For wired:** a good USB-A to USB-C data cable (not a charge-only one).
 - **Phone:** any Android phone with Android Auto.
 
 ## Install
 
 1. Download the APK from [Releases](https://github.com/packerd658/ats-headunit/releases) on the head unit device and install it (allow installs from your browser when asked).
-2. Plug the Carsifi into the OTG hub, the hub into the head unit, and a charger into the hub.
-3. When Android asks which app should open the USB device, pick **Headunit Revived** and tick "always".
-4. On your phone, pair with the Carsifi as you would in a car (see Carsifi's own instructions).
-5. Android Auto should start on the head unit's screen.
+2. Open the app, go to **Settings → Connection mode**, and tick **USB**. It covers both a direct cable and a USB wireless adapter, so you can switch between them without changing anything.
+3. Turn on **Detect plugged-in phones/AA dongles** so Android offers the app when something is plugged in.
+4. Plug the hub into the head unit and a charger into the hub.
+
+### Wireless (Carsifi)
+
+1. Plug the Carsifi into the hub.
+2. When Android asks which app should open it, pick **Headunit Revived** and tick "always".
+3. On your phone, pair with the Carsifi as you would in a car (see Carsifi's own instructions).
+4. Android Auto starts on the head unit's screen.
+
+### Wired (USB cable)
+
+1. Plug the phone into the hub's USB-A port with the cable. Going through the hub makes sure the head unit is the USB host and the phone is the one being charged.
+2. When the head unit asks which app should open the phone, pick **Headunit Revived** and tick "always".
+3. If the phone asks what the USB connection is for, choose **Android Auto** (or file transfer if Android Auto isn't offered).
+4. The first time, allow the connection in the head unit and on the phone. After that, plugging in connects by itself (**Connect when plugged in**).
 
 To use ATS Drive and MA Remote, install them on your phone from their own repos, then in Android Auto go to **Settings → tap Version 10 times → ⋮ → Developer settings** and turn on **Unknown sources**. Android Auto hides sideloaded apps without it.
 
 ## If it doesn't connect
 
+- **Wired: nothing happens when plugged in:** try another cable (many are charge-only), make sure the phone is in the hub's USB-A port rather than plugged straight into the head unit, and check **Settings → Connection mode** includes USB. The **USB** button on the home screen lists what's plugged in.
+- **Wired: the phone tries to charge the head unit instead:** that happens with a direct USB-C to USB-C cable, where either phone can end up as the host. Use the hub, or on the phone pick "USB controlled by: connected device".
 - **Carsifi USB mode:** in the Carsifi app, try the other USB modes and turn off **Intercept AA protocol**. This setup (a phone acting as the car) hasn't been tested by Carsifi.
 - **Stuck on "Android Auto is starting":** set the video codec to **H.264** in the head unit's settings.
 - **Adapter keeps dropping:** check the hub really is powering it; without a charger the head unit's battery runs it.
-- **Companion apps say they can't reach the PC or Home Assistant:** with wireless Android Auto, the phone's Wi-Fi may be connected to the Carsifi instead of your home network. Set a fallback address (Tailscale, or Home Assistant's external URL) in each app's settings on the phone.
+- **Companion apps say they can't reach the PC or Home Assistant:** with wireless Android Auto (not wired), the phone's Wi-Fi may be connected to the Carsifi instead of your home network. Set a fallback address (Tailscale, or Home Assistant's external URL) in each app's settings on the phone.
 
 More troubleshooting is in the [upstream wiki](https://github.com/andreknieriem/open-headunit/wiki).
 
