@@ -26,6 +26,20 @@ Inside Android Auto, two companion apps run on the phone:
 | [ATS Drive](https://github.com/packerd658/ats-drive) | TruckNav's ATS map, speed and speed limit, fuel, route, truck and job info |
 | [MA Remote](https://github.com/packerd658/ma-remote) | Music Assistant speakers: play/pause, skip, volume, favourites, play everywhere |
 
+## Screenshots
+
+The head unit app itself (screenshots from [Headunit Revived](https://github.com/andreknieriem/headunit-revived)):
+
+<img width="640" alt="Headunit Revived home screen" src="https://github.com/user-attachments/assets/6ed31626-480e-404f-ba7a-753b14230a02" />
+<img width="640" alt="Headunit Revived screen" src="https://github.com/user-attachments/assets/ce67584e-fcf6-4308-b11a-116780df47f7" />
+<img width="640" alt="Headunit Revived screen" src="https://github.com/user-attachments/assets/fc2870be-a173-4113-8187-4835bd564842" />
+
+The companion apps inside Android Auto (mockups until the rig is running):
+
+| ATS Drive | MA Remote |
+|---|---|
+| ![ATS Drive map](https://raw.githubusercontent.com/packerd658/ats-drive/main/docs/ats-map.png) | ![MA Remote speakers](https://raw.githubusercontent.com/packerd658/ma-remote/main/docs/ma-speakers.png) |
+
 ## What you need
 
 - **Head unit device:** any Android phone or tablet with USB host (OTG) support. Built for a Pixel 4 XL.
