@@ -2,7 +2,7 @@
 
 Turns an old Android phone (a Pixel 4 XL) into an **Android Auto head unit** for an American Truck Simulator rig. The phone connects either **wirelessly through a Carsifi adapter**, the same way it would in a car, or **wired with a USB cable**.
 
-This repo is a copy of [Headunit Revived](https://github.com/andreknieriem/headunit-revived) by André Rinas, which is based on Michael Reid's original Headunit. The app code is **unchanged from upstream** for now; the original README, with every setting and option, is in [UPSTREAM-README.md](UPSTREAM-README.md).
+This repo is a copy of [Headunit Revived](https://github.com/andreknieriem/headunit-revived) by André Rinas, which is based on Michael Reid's original Headunit. The only code change is a few defaults for a dedicated rig (see [Start on boot](#start-on-boot-and-fit-the-screen)); the original README, with every setting and option, is in [UPSTREAM-README.md](UPSTREAM-README.md).
 
 ## How it fits together
 
@@ -96,6 +96,32 @@ The companion apps inside Android Auto (mockups until the rig is running):
 
 To use ATS Drive and MA Remote, install them on your phone from their own repos, then in Android Auto go to **Settings → tap Version 10 times → ⋮ → Developer settings** and turn on **Unknown sources**. Android Auto hides sideloaded apps without it.
 
+## Start on boot and fit the screen
+
+This build changes three defaults so the phone behaves like a car's head unit:
+
+| Setting | Upstream default | This build |
+|---|---|---|
+| Car launcher (be the home app) | Off | **On** |
+| Auto-start on boot | Off | **On** |
+| Screen orientation | Follow the system | **Landscape** |
+
+With the car launcher on, the app is what Android shows after every boot and every Home press, once it's chosen as the home app. The first time you press Home after installing, Android asks which home app to use: pick **Headunit Revived** and **Always**. Or run the setup script below, which does it for you.
+
+**Fitting the screen needs no setup.** Resolution and DPI are on **Auto**, and the app works out margins so Android Auto's 16:9 picture fills a wider screen like the Pixel 4 XL's 19.5:9 without stretching, in immersive full screen. To make things bigger or smaller, use **Settings → Android Auto size** (DPI).
+
+### One-time setup script
+
+With the head unit phone plugged into a PC with USB debugging on:
+
+```powershell
+.\tools\rig-setup.ps1 -Apk .\ATS-HeadUnit-4.2.0-beta2-ats2.apk
+```
+
+It installs the APK, makes the app the home app, keeps the screen on while charging, and turns off the swipe lock screen (only possible with no PIN set), so a reboot goes straight to the head unit. Add `-Adb <path to adb.exe>` if adb isn't on your PATH, and `-Serial <serial>` if more than one device is connected.
+
+To undo: **Settings → Apps → Default apps → Home app**, and pick the old launcher.
+
 ## If it doesn't connect
 
 - **Wired: nothing happens when plugged in:** try another cable (many are charge-only), make sure the phone is in the hub's USB-A port rather than plugged straight into the head unit, and check **Settings → Connection mode** includes USB. The **USB** button on the home screen lists what's plugged in.
@@ -124,7 +150,7 @@ Gradle downloads the NDK and CMake it needs. The APK ends up in `app/build/outpu
 
 ## Status
 
-Built and released, but the Carsifi + Pixel 4 XL combination has **not been tested yet**.
+Built and released, but not yet tested on the Pixel 4 XL: neither the Carsifi, the wired connection, nor the start-on-boot setup.
 
 ## License
 

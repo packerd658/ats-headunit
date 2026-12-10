@@ -152,7 +152,8 @@ class Settings(private val context: Context) {
 
     // Car Launcher / Home App mode
     var enableCarLauncher: Boolean
-        get() = prefs.getBoolean(KEY_ENABLE_CAR_LAUNCHER, false)
+        // ATS rig build: on by default, so the unit boots straight into the head unit.
+        get() = prefs.getBoolean(KEY_ENABLE_CAR_LAUNCHER, true)
         set(value) { prefs.edit().putBoolean(KEY_ENABLE_CAR_LAUNCHER, value).apply() }
 
     val isCarLauncherActive: Boolean
@@ -560,7 +561,8 @@ class Settings(private val context: Context) {
 
     var screenOrientation: ScreenOrientation
         get() {
-            val value = prefs.getInt(KEY_SCREEN_ORIENTATION, 0)
+            // ATS rig build: landscape by default (a phone mounted sideways as the car screen).
+            val value = prefs.getInt(KEY_SCREEN_ORIENTATION, ScreenOrientation.LANDSCAPE.value)
             return ScreenOrientation.fromInt(value) ?: ScreenOrientation.SYSTEM
         }
         set(orientation) {
@@ -1875,7 +1877,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("auto-start-on-usb", value).apply() }
 
     var autoStartOnBoot: Boolean
-        get() = prefs.getBoolean("auto-start-on-boot", false)
+        get() = prefs.getBoolean("auto-start-on-boot", true)   // ATS rig build: on by default
         set(value) { prefs.edit().putBoolean("auto-start-on-boot", value).apply() }
 
     /** With [autoStartOnBoot], start only the service and leave the screen to the phone connecting. */
@@ -2494,7 +2496,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_AUTO_START_ON_BOOT, false)
+            return prefs.getBoolean(KEY_AUTO_START_ON_BOOT, true)   // ATS rig build: on by default
         }
 
         /**
