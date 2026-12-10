@@ -256,9 +256,18 @@
             </intent-filter>
         </activity>
 
+        <!-- ATS rig build: the home app opens the rig start screen instead of the stock home. -->
+        <activity
+            android:name=".rig.RigHomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:theme="@style/AppTheme" />
+
         <activity-alias
             android:name=".CarLauncherAlias"
-            android:targetActivity=".main.MainActivity"
+            android:targetActivity=".rig.RigHomeActivity"
             android:enabled="false"
             android:exported="true">
             <intent-filter>

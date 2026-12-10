@@ -4,7 +4,8 @@
 #
 # 1. Installs the head unit APK.
 # 2. Opens it once (this build turns on its car-launcher mode by default) and makes it the
-#    home app, so it is what the phone shows after every boot and every Home press.
+#    home app, so the ATS start screen is what the phone shows after every boot and Home press.
+#    The first time, the app's setup wizard opens on the phone: go through it there.
 # 3. Keeps the screen on while the phone is charging.
 # 4. Turns off the swipe lock screen, so a reboot goes straight to the head unit.
 #    (Only works if the phone has no PIN, pattern or password; remove those first if you want this.)
@@ -31,9 +32,8 @@ Write-Host "Installing $Apk ..."
 Invoke-Adb install -r $Apk
 
 Write-Host "Opening the head unit once so it registers as a home app ..."
-Invoke-Adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 | Out-Null
-Start-Sleep -Seconds 4
-Invoke-Adb shell pm enable $homeAlias | Out-Null
+Invoke-Adb shell am start -n "$pkg/com.andrerinas.openheadunit.main.MainActivity" | Out-Null
+Start-Sleep -Seconds 4   # the app turns on its own home-screen entry when it opens
 
 Write-Host "Making it the home app ..."
 $sdk = [int](Invoke-Adb shell getprop ro.build.version.sdk)

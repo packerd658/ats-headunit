@@ -2,7 +2,7 @@
 
 Turns an old Android phone (a Pixel 4 XL) into an **Android Auto head unit** for an American Truck Simulator rig. The phone connects either **wirelessly through a Carsifi adapter**, the same way it would in a car, or **wired with a USB cable**.
 
-This repo is a copy of [Headunit Revived](https://github.com/andreknieriem/headunit-revived) by André Rinas, which is based on Michael Reid's original Headunit. The only code change is a few defaults for a dedicated rig (see [Start on boot](#start-on-boot-and-fit-the-screen)); the original README, with every setting and option, is in [UPSTREAM-README.md](UPSTREAM-README.md).
+This repo is a copy of [Headunit Revived](https://github.com/andreknieriem/headunit-revived) by André Rinas, which is based on Michael Reid's original Headunit. The changes are an ATS start screen (see [Start screen](#start-screen)) and a few defaults for a dedicated rig (see [Start on boot](#start-on-boot-and-fit-the-screen)); the original README, with every setting and option, is in [UPSTREAM-README.md](UPSTREAM-README.md).
 
 ## How it fits together
 
@@ -96,6 +96,21 @@ The companion apps inside Android Auto (mockups until the rig is running):
 
 To use ATS Drive and MA Remote, install them on your phone from their own repos, then in Android Auto go to **Settings → tap Version 10 times → ⋮ → Developer settings** and turn on **Unknown sources**. Android Auto hides sideloaded apps without it.
 
+## Start screen
+
+When no phone is connected, the unit shows its own start screen instead of the stock home screen. It's the home app, so it's what you see after boot and whenever you press Home. Android Auto opens over it as soon as the phone connects.
+
+![Start screen with ATS running](docs/rig-start-live.png)
+
+![Start screen waiting for the phone](docs/rig-start-waiting.png)
+
+*Screenshots from an emulated Pixel 4 XL (3040×1440). The ATS card in the first one is fed sample telemetry.*
+
+- **Clock and date.**
+- **Connection status** from the head unit itself: waiting for your phone, a USB device or Carsifi plugged in, each connecting step, and "Android Auto is running". The big button is **Back to Android Auto** while a phone is connected.
+- **American Truck Simulator card**, read live from TruckNav on your gaming PC: speed (red when over the limit), cruise, gear, truck, speed-limit sign, fuel and range, and the current job with miles to go, time left and pay. Tap **ATS PC** and enter the PC's address (it starts blank). It uses TruckNav's telemetry port, 30001; add `:port` to the address if yours differs.
+- **Head unit menu** opens the stock Headunit Revived screen, with every option. **Settings** opens its settings.
+
 ## Start on boot and fit the screen
 
 This build changes three defaults so the phone behaves like a car's head unit:
@@ -106,7 +121,7 @@ This build changes three defaults so the phone behaves like a car's head unit:
 | Auto-start on boot | Off | **On** |
 | Screen orientation | Follow the system | **Landscape** |
 
-With the car launcher on, the app is what Android shows after every boot and every Home press, once it's chosen as the home app. The first time you press Home after installing, Android asks which home app to use: pick **Headunit Revived** and **Always**. Or run the setup script below, which does it for you.
+With the car launcher on, the app is what Android shows after every boot and every Home press, once it's chosen as the home app. The first time you press Home after installing, Android asks which home app to use: pick **Headunit Revived** and **Always**. The first time it opens, go through the app's setup wizard (permissions and video test) on the phone. Or run the setup script below, which does it for you.
 
 **Fitting the screen needs no setup.** Resolution and DPI are on **Auto**, and the app works out margins so Android Auto's 16:9 picture fills a wider screen like the Pixel 4 XL's 19.5:9 without stretching, in immersive full screen. To make things bigger or smaller, use **Settings → Android Auto size** (DPI).
 
@@ -150,7 +165,7 @@ Gradle downloads the NDK and CMake it needs. The APK ends up in `app/build/outpu
 
 ## Status
 
-Built and released, but not yet tested on the Pixel 4 XL: neither the Carsifi, the wired connection, nor the start-on-boot setup.
+Built and released. The start screen and the setup script were tested on an emulated Pixel 4 XL, with the ATS card reading a real TruckNav over the network. Not yet tested on the real Pixel 4 XL: neither the Carsifi, the wired connection, nor start on boot.
 
 ## License
 
