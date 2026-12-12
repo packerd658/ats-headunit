@@ -41,7 +41,7 @@ class CarLauncherSettingsPolicyTest {
         `when`(mockContext.getSharedPreferences(anyString(), anyInt())).thenReturn(mockPrefs)
         `when`(mockContext.packageManager).thenReturn(mockPm)
 
-        `when`(mockPrefs.getBoolean(eq(Settings.KEY_ENABLE_CAR_LAUNCHER), eq(false))).thenReturn(false)
+        `when`(mockPrefs.getBoolean(eq(Settings.KEY_ENABLE_CAR_LAUNCHER), eq(true))).thenReturn(false)
         `when`(mockPrefs.getBoolean(eq("kill-on-disconnect"), eq(false))).thenReturn(true)
         `when`(mockPrefs.getBoolean(eq("reopen-on-reconnection"), eq(true))).thenReturn(true)
         `when`(mockPrefs.getInt(eq("aa-exit-action"), eq(Settings.ExitAction.DISCONNECT.value)))
@@ -64,7 +64,7 @@ class CarLauncherSettingsPolicyTest {
         `when`(mockContext.packageManager).thenReturn(mockPm)
 
         // Car launcher is enabled
-        `when`(mockPrefs.getBoolean(eq(Settings.KEY_ENABLE_CAR_LAUNCHER), eq(false))).thenReturn(true)
+        `when`(mockPrefs.getBoolean(eq(Settings.KEY_ENABLE_CAR_LAUNCHER), eq(true))).thenReturn(true)
         // Stored settings that would conflict or cause unwanted behavior
         `when`(mockPrefs.getBoolean(eq("kill-on-disconnect"), eq(false))).thenReturn(true)
         `when`(mockPrefs.getBoolean(eq("reopen-on-reconnection"), eq(true))).thenReturn(true)

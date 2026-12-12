@@ -4600,9 +4600,7 @@ class AapService : Service() {
                 addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             } to 100
         } else {
-            Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            } to 101
+            CarLauncherManager.appHomeIntent(this) to 101
         }
 
         val contentText = if (commManager.isConnected)
@@ -4698,10 +4696,7 @@ class AapService : Service() {
 
     private fun launchDirectly() {
         try {
-            val launchIntent = Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                putExtra(MainActivity.EXTRA_LAUNCH_SOURCE, "Boot auto-start")
-            }
+            val launchIntent = CarLauncherManager.appHomeIntent(this, "Boot auto-start")
             startActivity(launchIntent)
             AppLog.i("Boot auto-start: direct startActivity succeeded")
         } catch (e: Exception) {
@@ -4711,10 +4706,7 @@ class AapService : Service() {
     }
 
     private fun launchViaOverlayTrampoline(): Boolean {
-        val launchIntent = Intent(this, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            putExtra(MainActivity.EXTRA_LAUNCH_SOURCE, "Boot auto-start")
-        }
+        val launchIntent = CarLauncherManager.appHomeIntent(this, "Boot auto-start")
         return launchViaOverlayTrampoline(launchIntent)
     }
 
@@ -4748,10 +4740,7 @@ class AapService : Service() {
     }
 
     private fun launchViaFullScreenIntent() {
-        val launchIntent = Intent(this, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            putExtra(MainActivity.EXTRA_LAUNCH_SOURCE, "Boot auto-start")
-        }
+        val launchIntent = CarLauncherManager.appHomeIntent(this, "Boot auto-start")
         val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or
             (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0)
         val fullScreenPi = PendingIntent.getActivity(this, 200, launchIntent, piFlags)

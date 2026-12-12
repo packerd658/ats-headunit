@@ -9,6 +9,7 @@ import androidx.activity.result.ActivityResultLauncher
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
+import com.andrerinas.openheadunit.main.MainActivity
 
 object CarLauncherManager {
 
@@ -86,6 +87,25 @@ object CarLauncherManager {
         } catch (e: Exception) {
             AppLog.w("CarLauncherManager: failed to check default launcher: ${e.message}")
             false
+        }
+    }
+
+    /**
+     * The intent that shows this app's home: the ATS start screen when this app is the phone's home
+     * app, otherwise the stock main screen with [launchSource] for its own auto-connect handling.
+     *
+     * The home case names no component on purpose. Android then reuses the one home task instead of
+     * opening a second copy of the start screen in an ordinary task.
+     */
+    fun appHomeIntent(context: Context, launchSource: String? = null): Intent {
+        if (isDefaultLauncher(context)) {
+            return Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return Intent(context, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            if (launchSource != null) putExtra(MainActivity.EXTRA_LAUNCH_SOURCE, launchSource)
         }
     }
 

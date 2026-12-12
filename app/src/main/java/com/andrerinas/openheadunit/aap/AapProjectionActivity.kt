@@ -673,9 +673,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
             }
             ProjectionColdOpenPolicy.Action.LEAVE -> {
                 AppLog.i("AapProjectionActivity: opened with no session and none on its way, going back to the home screen.")
-                startActivity(Intent(this, MainActivity::class.java).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                })
+                startActivity(CarLauncherManager.appHomeIntent(this))
                 finish()
             }
         }
@@ -2461,10 +2459,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         // this app is the home app, it is named, so the projection goes behind our own home screen.
         val isHome = CarLauncherManager.isDefaultLauncher(this)
         val startMain = if (isHome) {
-            Intent(this, MainActivity::class.java).apply {
-                action = Intent.ACTION_MAIN
-                addCategory(Intent.CATEGORY_HOME)
-            }
+            CarLauncherManager.appHomeIntent(this)
         } else {
             Intent(Intent.ACTION_MAIN).apply { addCategory(Intent.CATEGORY_HOME) }
         }
@@ -3400,7 +3395,9 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
         fun returnToAppHome(context: Context) {
             try {
-                val mainIntent = Intent(context, MainActivity::class.java).apply {
+                val mainIntent = if (CarLauncherManager.isDefaultLauncher(context)) {
+                    CarLauncherManager.appHomeIntent(context)
+                } else Intent(context, MainActivity::class.java).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 }
                 context.startActivity(mainIntent)

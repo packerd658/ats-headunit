@@ -30,6 +30,7 @@ import com.andrerinas.openheadunit.connection.usb.UsbPermissionAsks
 import com.andrerinas.openheadunit.connection.usb.UsbPlugInPolicy
 import com.andrerinas.openheadunit.connection.usb.UsbSwitchClaim
 import com.andrerinas.openheadunit.utils.AppLog
+import com.andrerinas.openheadunit.utils.CarLauncherManager
 import com.andrerinas.openheadunit.utils.DeviceIntent
 import com.andrerinas.openheadunit.utils.LocaleHelper
 import com.andrerinas.openheadunit.main.MainActivity
@@ -299,7 +300,9 @@ class UsbAttachedActivity : Activity() {
 
     private fun openHome(source: String) {
         try {
-            startActivity(Intent(this, MainActivity::class.java).apply {
+            startActivity(if (CarLauncherManager.isDefaultLauncher(this)) {
+                CarLauncherManager.appHomeIntent(this)
+            } else Intent(this, MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 putExtra(MainActivity.EXTRA_LAUNCH_SOURCE, source)
             })
