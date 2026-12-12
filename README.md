@@ -94,7 +94,7 @@ The companion apps inside Android Auto (mockups until the rig is running):
 3. If the phone asks what the USB connection is for, choose **Android Auto** (or file transfer if Android Auto isn't offered).
 4. The first time, allow the connection in the head unit and on the phone. After that, plugging in connects by itself (**Connect when plugged in**).
 
-To use ATS Drive and MA Remote, install them on your phone from their own repos, then in Android Auto go to **Settings → tap Version 10 times → ⋮ → Developer settings** and turn on **Unknown sources**. Android Auto hides sideloaded apps without it.
+To use ATS Drive and MA Remote inside Android Auto, they have to be installed from Google Play (an Internal testing track of your own is enough). Android Auto hides copies installed from an APK, and its **Unknown sources** setting [doesn't apply to apps of this kind](https://developer.android.com/training/cars/testing). Each repo's README explains how.
 
 ## Start screen
 
