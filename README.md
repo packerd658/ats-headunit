@@ -165,7 +165,7 @@ Gradle downloads the NDK and CMake it needs. The APK ends up in `app/build/outpu
 
 ## Status
 
-Built and released. On a real Pixel 4 XL (Android 13): the setup script runs, the phone boots straight to the start screen, the ATS card connects to TruckNav on the PC, and Android Auto works over a wired USB connection. Live game data on the card was only checked with sample telemetry. Not yet tested: the Carsifi, and returning to the start screen after Android Auto closes.
+Built and released. On a real Pixel 4 XL (Android 13): the setup script runs, the phone boots straight to the start screen, the ATS card connects to TruckNav on the PC, and Android Auto works both over a wired USB connection and wirelessly through the Carsifi. Live game data on the card was only checked with sample telemetry. Not yet tested: returning to the start screen after Android Auto closes.
 
 ## License
 
